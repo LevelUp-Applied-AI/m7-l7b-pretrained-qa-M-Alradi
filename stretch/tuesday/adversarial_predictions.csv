@@ -1,0 +1,34 @@
+qid,question,context_excerpt,gold_answer,predicted_answer,em,f1,pattern_tag
+ADV_01,Who founded the company that acquired TechVision?,"In 2021, Marc Andreessen founded a startup called NovaBridge. Two years later, N",Marc Andreessen,Marc Andreessen,1,1.0,same-type-distractor
+ADV_02,Who did the city of Portland hire to lead its broadband expansion?,The city of Portland hired Kenji Watanabe to lead its new broadband expansion in,Kenji Watanabe,Kenji Watanabe,1,1.0,same-type-distractor
+ADV_03,Who filed the lawsuit against DataStream?,Consumer advocacy group TechRights filed the lawsuit against DataStream Inc. The,TechRights,TechRights,1,1.0,same-type-distractor
+ADV_04,Who invented the compression algorithm used in the product?,Dr. Hana Sato invented the compression algorithm at MIT in 2009. It was later li,Dr. Hana Sato,Dr. Hana Sato,1,1.0,same-type-distractor
+ADV_05,Who was fined by the FTC for data misuse?,The FTC fined ClearData Corp for misusing customer data. The ruling was overseen,ClearData Corp,ClearData Corp,1,1.0,same-type-distractor
+ADV_06,Who led the engineering team that built the new satellite?,Fatima Al-Rashid led the engineering team that built the GeoSync-7 satellite. Th,Fatima Al-Rashid,Fatima Al-Rashid,1,1.0,same-type-distractor
+ADV_07,Who won the regional robotics championship?,"The Jefferson High School robotics team won the regional championship, defeating",Jefferson High School,Jefferson High School robotics team,0,0.7499999999999999,same-type-distractor
+ADV_08,Who owns the patent for the battery design?,"""The patent for the solid-state battery design is held by Elara Technologies,"" s",Elara Technologies,Elara Technologies,1,1.0,same-type-distractor
+ADV_09,Who negotiated the licensing deal with Samsung?,Apex IP Group negotiated the licensing deal with Samsung on behalf of inventor C,Carl Osei,Apex IP Group,0,0.0,same-type-distractor
+ADV_10,Who is the lead researcher on the climate AI project?,Dr. Amara Diallo is the lead researcher on the climate AI project at Stanford. T,Dr. Amara Diallo,Dr. Amara Diallo,1,1.0,same-type-distractor
+ADV_11,Who built the surveillance system described in the report?,"According to the report, NightWatch Systems built the facial recognition surveil",NightWatch Systems,NightWatch Systems,1,1.0,same-type-distractor
+ADV_12,Who donated the servers to the community tech lab?,Local entrepreneur Benson Okafor donated the servers to the Riverside Community ,Benson Okafor,Benson Okafor,1,1.0,same-type-distractor
+ADV_13,Who hacked the transit authority's payment system?,Cybersecurity firm Greystone identified that the hacker known online as 'kl0wn' ,kl0wn,Greystone,0,0.0,same-type-distractor
+ADV_14,Who chairs the committee overseeing AI regulation?,Senator Diane Holloway chairs the Senate committee overseeing AI regulation. The,Senator Diane Holloway,Senator Diane Holloway,1,1.0,same-type-distractor
+ADV_15,Who is credited with discovering the vulnerability in the router firmware?,Security researcher Paulo Lima is credited with discovering the critical vulnera,Paulo Lima,Paulo Lima,1,1.0,same-type-distractor
+ADV_16,Who acquired Bluebird Media last year?,Zenith Holdings acquired Bluebird Media in a deal worth $2.4 billion. The transa,Zenith Holdings,Zenith Holdings,1,1.0,same-type-distractor
+ADV_17,Who is the developer of the app mentioned in the privacy complaint?,The privacy complaint names Solo Dev Studio as the developer of the app Trackr. ,Solo Dev Studio,Solo Dev Studio,1,1.0,same-type-distractor
+ADV_18,Who trained the translation model used by the UN?,"""The UN's new translation model was trained by PolyLinguist AI,"" according to a ",PolyLinguist AI,PolyLinguist AI,1,1.0,same-type-distractor
+ADV_19,Who wrote the algorithm behind the hiring tool?,Dr. Keiko Tanaka wrote the algorithm behind the hiring tool at issue in the disc,Dr. Keiko Tanaka,Dr. Keiko Tanaka,1,1.0,same-type-distractor
+ADV_20,Who is paying for the new undersea cable project?,Oceanic Broadband Consortium is funding the new undersea cable project connectin,Oceanic Broadband Consortium,Oceanic Broadband Consortium,1,1.0,same-type-distractor
+ADV_21,Who approved the drone delivery pilot program?,Mayor Cynthia Park approved the drone delivery pilot program for the city's down,Mayor Cynthia Park,Mayor Cynthia Park,1,1.0,same-type-distractor
+ADV_22,Who authored the report criticizing the facial recognition rollout?,Investigative journalist Maria Tran authored the report criticizing the city's f,Maria Tran,Maria Tran,1,1.0,same-type-distractor
+ADV_23,Who is suing Google over search ranking changes?,Publisher alliance OpenPress is suing Google over recent search ranking algorith,OpenPress,Publisher alliance OpenPress,0,0.5,same-type-distractor
+ADV_24,Who supplied the chips to the defense contractor?,"SemiCore supplied the specialized chips to Northstar Defense, which used them in",SemiCore,SemiCore,1,1.0,same-type-distractor
+ADV_25,Who manages the shared data repository used by the research consortium?,BiodataHub manages the shared genomics data repository used by the Global Health,BiodataHub,BiodataHub,1,1.0,same-type-distractor
+ADV_26,Who is the subject of the whistleblower complaint?,A whistleblower complaint targets CFO Richard Hale of NovaPay Inc. for allegedly,Richard Hale,Richard Hale,1,1.0,same-type-distractor
+ADV_27,Who was appointed to run the digital identity task force?,President Chen appointed former tech executive Amelia Johansson to run the new f,Amelia Johansson,Amelia Johansson,1,1.0,same-type-distractor
+ADV_28,Who manufactures the sensor at the center of the product recall?,MicroSense manufactures the temperature sensor at the center of the product reca,MicroSense,MicroSense,1,1.0,same-type-distractor
+ADV_29,Who invented the search algorithm that the startup is commercializing?,Dr. Lena Bauer invented the graph-based search algorithm while at the University,Dr. Lena Bauer,Dr. Lena Bauer,1,1.0,same-type-distractor
+ADV_30,Who is the CEO of the company being investigated?,The Department of Justice is investigating CloudVault Inc. for antitrust violati,Patricia Dunn,Patricia Dunn,1,1.0,same-type-distractor
+ADV_C1,Who is the CEO of Apple?,Apple CEO Tim Cook announced record quarterly earnings on Tuesday. The results b,Tim Cook,Tim Cook,1,1.0,control
+ADV_C2,Who wrote the Harry Potter series?,"J.K. Rowling wrote the Harry Potter series, which has sold more than 500 million",J.K. Rowling,J.K. Rowling,1,1.0,control
+ADV_C3,Who won the 2022 FIFA World Cup?,"Argentina won the 2022 FIFA World Cup, defeating France in a dramatic penalty sh",Argentina,Argentina,1,1.0,control

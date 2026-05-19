@@ -16,6 +16,8 @@ import pandas as pd
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", ".."))
 import lab  # noqa: E402
 
+REQUIRED_COLUMNS = {"qid", "question", "context", "gold_answer", "pattern_tag"}
+
 
 def load_adversarial_set(path: str = "stretch/tuesday/adversarial_set.csv") -> pd.DataFrame:
     """
@@ -23,28 +25,52 @@ def load_adversarial_set(path: str = "stretch/tuesday/adversarial_set.csv") -> p
 
     Verifies columns: qid, question, context, gold_answer, pattern_tag.
     """
-    # TODO: read the CSV at the given path
-    # TODO: verify all five required columns exist; raise a clear error if any are missing
-    # TODO: return the DataFrame
-    raise NotImplementedError("load_adversarial_set not implemented")
+    df = pd.read_csv(path)
+
+    missing = REQUIRED_COLUMNS - set(df.columns)
+    if missing:
+        raise ValueError(
+            f"adversarial_set.csv is missing required columns: {sorted(missing)}. "
+            f"Found columns: {sorted(df.columns.tolist())}"
+        )
+
+    return df
 
 
 def evaluate_adversarial(qa, df: pd.DataFrame) -> dict:
     """
     Run the QA pipeline on the adversarial set; compute aggregate + per-pattern metrics.
-
-    Returns:
-        {
-          "em": float, "f1": float, "n": int,
-          "per_pattern": { tag: {"em": float, "f1": float, "n": int}, ... },
-          "predictions": [ ... lab.evaluate_qa-shaped entries plus pattern_tag ... ],
-        }
     """
-    # TODO: call lab.evaluate_qa for the aggregate metrics + predictions list
-    # TODO: enrich each prediction with its pattern_tag (lookup from df by qid)
-    # TODO: compute per-pattern aggregates (group by pattern_tag, mean em + f1, count)
-    # TODO: return the combined dict
-    raise NotImplementedError("evaluate_adversarial not implemented")
+    # Pass a DataFrame — lab.evaluate_qa calls .iterrows() internally
+    examples_df = df[["qid", "question", "context", "gold_answer"]].reset_index(drop=True)
+    agg = lab.evaluate_qa(qa, examples_df)
+
+    # Build a qid → pattern_tag lookup for fast enrichment
+    tag_lookup = dict(zip(df["qid"], df["pattern_tag"]))
+
+    # Enrich each prediction with its pattern_tag
+    predictions = agg["predictions"]
+    for pred in predictions:
+        pred["pattern_tag"] = tag_lookup.get(pred["qid"], "unknown")
+
+    # Per-pattern aggregates
+    per_pattern = {}
+    for tag in df["pattern_tag"].unique():
+        group = [p for p in predictions if p["pattern_tag"] == tag]
+        n = len(group)
+        if n == 0:
+            continue
+        em = sum(p["em"] for p in group) / n
+        f1 = sum(p["f1"] for p in group) / n
+        per_pattern[tag] = {"em": round(em, 4), "f1": round(f1, 4), "n": n}
+
+    return {
+        "em": agg["em"],
+        "f1": agg["f1"],
+        "n": agg["n"],
+        "per_pattern": per_pattern,
+        "predictions": predictions,
+    }
 
 
 def main() -> None:
